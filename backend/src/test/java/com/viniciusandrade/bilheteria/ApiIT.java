@@ -1,5 +1,6 @@
 package com.viniciusandrade.bilheteria;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -16,6 +17,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -139,7 +141,9 @@ class ApiIT {
         return "API-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 
+    /** Aqui o foco é a regra de negócio: simula um ORGANIZADOR autenticado. O login de verdade está no SegurancaIT. */
     private ResultActions postJson(String url, String json) throws Exception {
-        return mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON).content(json));
+        return mvc.perform(post(url).with(jwt().authorities(new SimpleGrantedAuthority("ROLE_ORGANIZADOR")))
+                .contentType(MediaType.APPLICATION_JSON).content(json));
     }
 }
