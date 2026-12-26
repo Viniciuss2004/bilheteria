@@ -1,0 +1,39 @@
+# Blueprint do Render: cria a API (Docker) e o banco PostgreSQL de uma vez
+services:
+  - type: web
+    name: bilheteria-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: bilheteria-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: bilheteria-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: bilheteria-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: bilheteria-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: bilheteria-db
+          property: password
+      # O Render gera um valor aleatório; ninguém precisa conhecê-lo
+      - key: JWT_SECRET
+        generateValue: true
+
+databases:
+  - name: bilheteria-db
+    plan: free
+    databaseName: bilheteria
+    user: bilheteria
