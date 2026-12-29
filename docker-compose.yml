@@ -15,14 +15,31 @@ services:
       interval: 5s
       retries: 10
 
-  # Para desenvolver pelo IntelliJ, suba só o banco: docker compose up postgres
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      # O usuário guest só conecta de dentro do próprio container, então a API usa este
+      RABBITMQ_DEFAULT_USER: bilheteria
+      RABBITMQ_DEFAULT_PASS: bilheteria
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"   # painel web: http://localhost:15672 (bilheteria / bilheteria)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+
+  # Para desenvolver pelo IntelliJ, suba só o banco e a fila: docker compose up postgres rabbitmq
   api:
     build: ./backend
     depends_on:
       postgres:
         condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/bilheteria
+      RABBIT_URL: amqp://bilheteria:bilheteria@rabbitmq:5672
       # Segredo só para rodar localmente. Em produção ele vem do ambiente e nunca fica no repositório.
       JWT_SECRET: ${JWT_SECRET:-segredo-local-de-desenvolvimento-nao-use-em-producao}
     ports:

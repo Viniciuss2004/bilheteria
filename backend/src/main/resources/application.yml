@@ -14,6 +14,22 @@ spring:
   flyway:
     # db/demo cria os usuários de demonstração; tire-o para um ambiente real
     locations: ${FLYWAY_LOCATIONS:classpath:db/migration,classpath:db/demo}
+  servlet:
+    multipart:
+      max-file-size: 1MB      # arquivo maior responde 413
+      max-request-size: 1MB
+  rabbitmq:
+    # Uma URL só, como a que o CloudAMQP entrega (amqps://usuario:senha@host/vhost)
+    # O padrão aponta para o RabbitMQ do docker-compose
+    addresses: ${RABBIT_URL:amqp://bilheteria:bilheteria@localhost:5672}
+    listener:
+      simple:
+        # Sem isso, a mensagem com erro volta para a fila e é tentada para sempre
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-retries: 3        # depois da 3ª nova tentativa, vai para a fila de erros (DLQ)
+          initial-interval: 1s
 
 server:
   port: ${PORT:8080}
