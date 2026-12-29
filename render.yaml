@@ -31,6 +31,9 @@ services:
       # O Render gera um valor aleatório; ninguém precisa conhecê-lo
       - key: JWT_SECRET
         generateValue: true
+      # URL do RabbitMQ na nuvem (CloudAMQP). Tem senha, então é preenchida no painel do Render
+      - key: RABBIT_URL
+        sync: false
 
 databases:
   - name: bilheteria-db
