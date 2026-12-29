@@ -6,9 +6,27 @@ services:
       POSTGRES_USER: bilheteria
       POSTGRES_PASSWORD: bilheteria
     ports:
-      - "127.0.0.1:5432:5432"
+      # 5433 do lado de fora para não brigar com um PostgreSQL já instalado na máquina
+      - "127.0.0.1:5433:5432"
     volumes:
       - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bilheteria"]
+      interval: 5s
+      retries: 10
+
+  # Para desenvolver pelo IntelliJ, suba só o banco: docker compose up postgres
+  api:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/bilheteria
+      # Segredo só para rodar localmente. Em produção ele vem do ambiente e nunca fica no repositório.
+      JWT_SECRET: ${JWT_SECRET:-segredo-local-de-desenvolvimento-nao-use-em-producao}
+    ports:
+      - "127.0.0.1:8080:8080"
 
 volumes:
   dados:
