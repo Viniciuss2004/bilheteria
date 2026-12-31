@@ -4,8 +4,9 @@ services:
     name: bilheteria-api
     runtime: docker
     plan: free
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    # Contexto na raiz: o Dockerfile gera o front-end e a API juntos
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /actuator/health
     envVars:
       - key: DB_HOST

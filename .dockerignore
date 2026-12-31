@@ -1,0 +1,7 @@
+# Só o código entra no build; dependências e saídas são geradas lá dentro
+.git/
+.idea/
+*.iml
+backend/target/
+frontend/node_modules/
+frontend/dist/

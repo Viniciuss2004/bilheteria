@@ -52,6 +52,9 @@ public class SegurancaConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login", "/swagger-ui/**", "/swagger-ui.html",
                                 "/v3/api-docs/**", "/actuator/health", "/error").permitAll()
+                        // Telas e arquivos do front-end: são públicos, quem protege os dados é a API
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/favicon.svg",
+                                "/exemplo-importacao.csv", "/login", "/importacao").permitAll()
                         .requestMatchers("/api/importacoes/**").hasRole("ORGANIZADOR")
                         .requestMatchers(HttpMethod.GET, "/api/eventos/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/ingressos").hasAnyRole("ORGANIZADOR", "BILHETERIA")

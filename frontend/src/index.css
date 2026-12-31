@@ -1,0 +1,451 @@
+/* Tudo calcula largura com borda e padding juntos: evita estouro no celular */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --fundo: #f4f6fb;
+  --cartao: #ffffff;
+  --texto: #1c2433;
+  --discreto: #5b6475;
+  --borda: #dde2ec;
+  --primaria: #1d4ed8;
+  --primaria-escura: #1e3a8a;
+  --sucesso: #15803d;
+  --aviso: #b45309;
+  --erro: #b91c1c;
+  --raio: 10px;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--primaria);
+}
+
+code {
+  font-size: 0.9em;
+  background: #eef1f7;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+/* Rodapé sempre no fim da tela, mesmo com pouco conteúdo. dvh acompanha a barra do navegador no celular */
+.pagina {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--primaria-escura);
+  color: #fff;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.menu a {
+  color: #dbe4ff;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a.active {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.usuario {
+  font-size: 0.85rem;
+  background: rgb(255 255 255 / 15%);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.rodape {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--discreto);
+  border-top: 1px solid var(--borda);
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.estreito {
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.discreto {
+  color: var(--discreto);
+}
+
+.titulo-com-acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.titulo-com-acao h1,
+.titulo-com-acao h2,
+.titulo-com-acao p {
+  margin: 0;
+}
+
+/* Botões e campos */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--primaria);
+  background: var(--primaria);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: #fff;
+  color: var(--primaria);
+}
+
+.botao-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #dbe4ff;
+  text-decoration: underline;
+}
+
+input {
+  font: inherit;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+}
+
+input:focus,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--primaria);
+  outline-offset: 2px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.formulario.linha {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.formulario.linha input {
+  flex: 1 1 220px;
+  /* Sem isso o campo de arquivo não encolhe abaixo do texto dele e estoura no celular */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.formulario.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: end;
+  margin-top: 0.75rem;
+}
+
+.formulario.grade .alerta {
+  grid-column: 1 / -1;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primaria);
+}
+
+.novo-lote {
+  margin-top: 1rem;
+}
+
+/* Lotes */
+.lotes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lote {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.lote-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.lote-resumo > div:first-child {
+  flex: 1 1 180px;
+}
+
+.lote-resumo small {
+  display: block;
+  color: var(--discreto);
+}
+
+.disponivel {
+  font-variant-numeric: tabular-nums;
+}
+
+.venda {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--borda);
+}
+
+/* Selos de situação e status */
+.selo {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #eef1f7;
+  color: var(--discreto);
+  white-space: nowrap;
+}
+
+.selo-a_venda,
+.selo-concluida {
+  background: #dcfce7;
+  color: var(--sucesso);
+}
+
+.selo-esgotado,
+.selo-pendente,
+.selo-processando {
+  background: #fef3c7;
+  color: var(--aviso);
+}
+
+.selo-falhou {
+  background: #fee2e2;
+  color: var(--erro);
+}
+
+/* Mensagens */
+.alerta {
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin: 0 0 0.75rem;
+}
+
+.alerta p,
+.alerta ul {
+  margin: 0;
+}
+
+.alerta ul {
+  padding-left: 1.2rem;
+}
+
+.alerta-erro {
+  background: #fee2e2;
+  color: var(--erro);
+}
+
+.alerta-sucesso {
+  background: #dcfce7;
+  color: var(--sucesso);
+}
+
+.alerta-aviso {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.alerta-aviso button {
+  margin-top: 0.5rem;
+}
+
+.carregando span {
+  display: block;
+  color: var(--discreto);
+}
+
+/* Login: usuários de demonstração */
+.demo {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+}
+
+.demo ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.demo li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.demo small {
+  display: block;
+  color: var(--discreto);
+}
+
+/* Importação */
+.totais {
+  display: flex;
+  gap: 2rem;
+  margin: 0 0 1rem;
+}
+
+.totais dt {
+  font-size: 0.85rem;
+  color: var(--discreto);
+}
+
+.totais dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Tabela larga rola sozinha, sem empurrar a página no celular */
+.rolagem {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+th:first-child,
+td:first-child {
+  width: 4.5rem;
+}
+
+@media (max-width: 480px) {
+  .conteudo {
+    padding: 1rem 0.75rem;
+  }
+
+  .cartao {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+  }
+}
