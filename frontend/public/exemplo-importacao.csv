@@ -1,0 +1,5 @@
+lote;nome;email
+PISTA-1;Ana Exemplo;ana@exemplo.dev
+PISTA-1;Bruno Exemplo;bruno@exemplo.dev
+PISTA-1;;sem-nome@exemplo.dev
+PISTA-1;Carla Exemplo;email-invalido
