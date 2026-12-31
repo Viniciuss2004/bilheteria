@@ -2,6 +2,7 @@ package com.viniciusandrade.bilheteria.seguranca;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -42,6 +43,22 @@ class SegurancaIT {
     @Test
     void visitanteVeEventosSemLogin() throws Exception {
         mvc.perform(get("/api/eventos")).andExpect(status().isOk());
+    }
+
+    @Test
+    void telasDoFrontAbremSemLoginEEntregamOIndex() throws Exception {
+        // F5 em /importacao: a API devolve o index.html e o React Router desenha a tela
+        mvc.perform(get("/importacao"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+        mvc.perform(get("/login"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
+    }
+
+    @Test
+    void caminhoDesconhecidoContinuaBloqueado() throws Exception {
+        mvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
     }
 
     @Test

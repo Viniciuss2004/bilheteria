@@ -1,16 +1,31 @@
-# Estágio 1: compila com o JDK completo
+# Build a partir da raiz do repositório: o front-end e a API viram uma imagem só
+
+# Estágio 1: gera os arquivos estáticos do front-end (React + Vite)
+FROM node:22-alpine AS front
+WORKDIR /front
+
+# Primeiro só os arquivos de dependência: o npm ci fica em cache enquanto eles não mudarem
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+
+COPY frontend/ ./
+RUN npm run build
+
+# Estágio 2: compila a API com o JDK completo
 FROM eclipse-temurin:21-jdk AS build
 WORKDIR /app
 
 # Primeiro só o pom: se o código mudar e as dependências não, o Docker reaproveita esta camada
-COPY .mvn .mvn
-COPY mvnw pom.xml ./
+COPY backend/.mvn .mvn
+COPY backend/mvnw backend/pom.xml ./
 RUN chmod +x mvnw && ./mvnw -B -q dependency:go-offline
 
-COPY src src
+COPY backend/src src
+# O front-end entra no jar como arquivo estático: a API serve as telas na mesma origem
+COPY --from=front /front/dist src/main/resources/static
 RUN ./mvnw -B -q package -DskipTests
 
-# Estágio 2: só o JRE e o jar, imagem bem menor
+# Estágio 3: só o JRE e o jar, imagem bem menor
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 

@@ -30,8 +30,9 @@ services:
       retries: 10
 
   # Para desenvolver pelo IntelliJ, suba só o banco e a fila: docker compose up postgres rabbitmq
+  # Telas em http://localhost:8080 (ou, no desenvolvimento do front, npm run dev em frontend/)
   api:
-    build: ./backend
+    build: .   # Dockerfile da raiz: front-end + API
     depends_on:
       postgres:
         condition: service_healthy
